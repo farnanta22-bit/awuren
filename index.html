@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Washpoint by Fauzan Demo - Sistem Manajemen Laundry</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#3B82F6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Washpoint">
+    <meta name="description" content="Sistem Manajemen Laundry Washpoint by Fauzan Demo">
+    
+    <!-- PWA Icons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cmVjdCB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHJ4PSI0IiBmaWxsPSIjM0I4MkY2Ii8+CjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMnM0LjQ4IDEwIDEwIDEwIDEwLTQuNDggMTAtMTBTMTcuNTIgMiAxMiAyem0tMSAxNy45M2MtMy45NC0uNDktNy0zLjg1LTctNy45MyAwLS42Mi4wOC0xLjIxLjIxLTEuNzlMOSAxNXYxYzAgMS4xLjkgMiAyIDJ2MS45M3ptNi45LTIuNTRjLS4yNi0uODEtMS0xLjM5LTEuOS0xLjM5aC0xdi0zYzAtLjU1LS40NS0xLTEtMUg4di0yaDJjLjU1IDAgMS0uNDUgMS0xVjdoMmMxLjEgMCAyLS45IDItMnYtLjQxYzIuOTMgMS4xOSA1IDQuMDYgNSA3LjQxIDAgMi4wOC0uOCAzLjk3LTIuMSA1LjM5eiIgZmlsbD0id2hpdGUiLz4KPHN2Zz4K">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cmVjdCB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHJ4PSI0IiBmaWxsPSIjM0I4MkY2Ii8+CjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMnM0LjQ4IDEwIDEwIDEwIDEwLTQuNDggMTAtMTBTMTcuNTIgMiAxMiAyem0tMSAxNy45M2MtMy45NC0uNDktNy0zLjg1LTctNy45MyAwLS42Mi4wOC0xLjIxLjIxLTEuNzlMOSAxNXYxYzAgMS4xLjkgMiAyIDJ2MS45M3ptNi45LTIuNTRjLS4yNi0uODEtMS0xLjM5LTEuOS0xLjM5aC0xdi0zYzAtLjU1LS40NS0xLTEtMUg4di0yaDJjLjU1IDAgMS0uNDUgMS0xVjdoMmMxLjEgMCAyLS45IDItMnYtLjQxYzIuOTMgMS4xOSA1IDQuMDYgNSA3LjQxIDAgMi4wOC0uOCAzLjk3LTIuMSA1LjM5eiIgZmlsbD0id2hpdGUiLz4KPHN2Zz4K">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIldhc2hwb2ludCBieSBGYXV6YW4gRGVtbyIsCiAgInNob3J0X25hbWUiOiAiV2FzaHBvaW50IiwKICAiZGVzY3JpcHRpb24iOiAiU2lzdGVtIE1hbmFqZW1lbiBMYXVuZHJ5IFdhc2hwb2ludCBieSBGYXV6YW4gRGVtbyIsCiAgInN0YXJ0X3VybCI6ICIvIiwKICAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjZmZmZmZmIiwKICAidGhlbWVfY29sb3IiOiAiIzNCODJGNiIsCiAgIm9yaWVudGF0aW9uIjogInBvcnRyYWl0IiwKICAiaWNvbnMiOiBbCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCM2FXUjBhRDBpTVRreUlpQm9aV2xuYUhROUlqRTVNaUlpSUhacFpYZENiM2c5SWpBZ01DQXlOQ0F5TkNJaVptbHNiRDBpYm05dVpTSWdlRzFzYm5NOUltaDBkSEE2THk5M2QzY3Vkek11YjNKbkx6SXdNREF2YzNabklqNEtQSEpsWTNRZ2QybGtkR2c5SWpJMElpQm9aV2xuYUhROUlqSTBJaUJ5ZUQwaU5DSWdabWxzYkQwaUl6TkNPREpHTmlJdlBnbzhjR0YwYUNCa1BTSk5NVElnTWtNMkxqUTRJRElnTWlBMkxqUTRJRElnTVRKek5DNDBPQ0F4TUNBeE1DQXhNQ0F4TUMwMExqUTRJREV3TFRFd1V6RTNMalV5SURJZ01USWdNbXB0TFRFZ01UY3VPVE5qTFRNdU9UUXRMalE1TFRjdE15NDROUzAzTFRjdU9UTWdNQzB1TmpJdU1EZ3RNUzR5TVNBdU1qRXRNUzQzT1V3NUlERTFkakZqTUNBeExqRXVPU0F5SURJZ01uWXhMamt6YlRZdU9TMHlMalUwWXkwdU1qWXRMamd4TFRFdE1TNHpPUzB4TGprdE1TNHpPV2d0TVhZdE0yTXdMUzQxTlMwdU5EVXRNUzB4TFRGSU9IWXRNbWd5WXk0MU5TQXdJREV0TGpRMUlERXRNVlkzYURKak1TNHhJREFnTWkwdU9TQXlMVEo5TGpReVl6SXVPVE1nTVM0eE9TQTFJRFF1TURZZ05TQTNMalF4SURBZ01pNHdPQzB1T0NBekxqazNMVEl1TVNBMUxqTTVlaUlnWm1sc2JEMGlkMmhwZEdVaUx3b0tQSE4yWno0SyIsCiAgICAgICJzaXplcyI6ICIxOTJ4MTkyIiwKICAgICAgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIKICAgIH0sCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCM2FXUjBhRDBpTlRFeUlpQm9aV2xuYUhROUlqVXhNaUlpSUhacFpYZENiM2c5SWpBZ01DQXlOQ0F5TkNJaVptbHNiRDBpYm05dVpTSWdlRzFzYm5NOUltaDBkSEE2THk5M2QzY3Vkek11YjNKbkx6SXdNREF2YzNabklqNEtQSEpsWTNRZ2QybGtkR2c5SWpJMElpQm9aV2xuYUhROUlqSTBJaUJ5ZUQwaU5DSWdabWxzYkQwaUl6TkNPREpHTmlJdlBnbzhjR0YwYUNCa1BTSk5NVElnTWtNMkxqUTRJRElnTWlBMkxqUTRJRElnTVRKek5DNDBPQ0F4TUNBeE1DQXhNQ0F4TUMwMExqUTRJREV3TFRFd1V6RTNMalV5SURJZ01USWdNbXB0TFRFZ01UY3VPVE5qTFRNdU9UUXRMalE1TFRjdE15NDROUzAzTFRjdU9UTWdNQzB1TmpJdU1EZ3RNUzR5TVNBdU1qRXRNUzQzT1V3NUlERTFkakZqTUNBeExqRXVPU0F5SURJZ01uWXhMamt6YlRZdU9TMHlMalUwWXkwdU1qWXRMamd4TFRFdE1TNHpPUzB4TGprdE1TNHpPV2d0TVhZdE0yTXdMUzQxTlMwdU5EVXRNUzB4TFRGSU9IWXRNbWd5WXk0MU5TQXdJREV0TGpRMUlERXRNVlkzYURKak1TNHhJREFnTWkwdU9TQXlMVEo5TGpReVl6SXVPVE1nTVM0eE9TQTFJRFF1TURZZ05TQTNMalF4SURBZ01pNHdPQzB1T0NBekxqazNMVEl1TVNBMUxqTTVlaUlnWm1sc2JEMGlkMmhwZEdVaUx3b0tQSE4yWno0SyIsCiAgICAgICJzaXplcyI6ICI1MTJ4NTEyIiwKICAgICAgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIKICAgIH0KICBdCn0=">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .fade-in { animation: fadeIn 0.3s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Mobile Optimizations */
+        @media (max-width: 768px) {
+            .mobile-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+            .mobile-card { min-width: 280px; }
+            .mobile-table { min-width: 600px; }
+            .mobile-nav { overflow-x: auto; -webkit-overflow-scrolling: touch; white-space: nowrap; }
+            .mobile-nav::-webkit-scrollbar { display: none; }
+            .mobile-nav { -ms-overflow-style: none; scrollbar-width: none; }
+            .mobile-button { min-height: 44px; min-width: 44px; }
+            .mobile-input { min-height: 44px; font-size: 16px; }
+            .mobile-modal { margin: 10px; max-height: 90vh; overflow-y: auto; }
+        }
+        
+        /* Tablet Optimizations */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .tablet-grid { grid-template-columns: repeat(2, 1fr); }
+            .tablet-card { min-height: 120px; }
+        }
+        
+        /* Touch-friendly elements */
+        .touch-target { min-height: 44px; min-width: 44px; }
+        .large-text { font-size: 18px; }
+        .extra-padding { padding: 16px; }
+
+        /* PWA Install Button */
+        .install-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 20px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .install-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+        }
+        
+        .install-button.show {
+            display: flex;
+        }
+
+        /* Splash Screen */
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            color: white;
+        }
+        
+        .splash-logo {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <!-- Splash Screen -->
+    <div id="splashScreen" class="splash-screen">
+        <div class="splash-logo">
+            <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+            </svg>
+        </div>
+        <h1 class="text-2xl font-bold mb-2">Washpoint</h1>
+        <p class="text-lg opacity-80">by Fauzan Demo</p>
+        <div class="mt-8">
+            <div class="w-8 h-8 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
+        </div>
+    </div>
+
+    <!-- PWA Install Button -->
+    <button id="installButton" class="install-button">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+        </svg>
+        Install App
+    </button>
+
+    <!-- Header -->
+    <header class="bg-white shadow-lg border-b-4 border-blue-500 sticky top-0 z-40">
+        <div class="px-4 sm:px-6">
+            <div class="flex justify-between items-center py-3">
+                <div class="flex items-center space-x-2">
+                    <div class="bg-gradient-to-br from-blue-500 to-purple-600 p-2 rounded-xl shadow-lg">
+                        <svg class="w-6 h-6 md:w-8 md:h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg md:text-2xl font-bold text-gray-800">Washpoint</h1>
+                        <p class="text-xs md:text-sm text-gray-500 -mt-1">by Fauzan Demo</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="hidden sm:block text-sm text-gray-600">Admin</span>
+                    <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white font-semibold touch-target">A</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="px-2 sm:px-4 py-4 pb-20">
+        <!-- Navigation Tabs -->
+        <div class="bg-white rounded-lg shadow-md mb-4 sticky top-16 z-30">
+            <nav class="mobile-nav flex px-2 sm:px-6">
+                <button onclick="showTab('dashboard')" id="tab-dashboard" class="tab-button flex-shrink-0 py-3 px-3 sm:px-4 border-b-2 border-blue-500 text-blue-600 font-medium text-sm touch-target">
+                    <span class="block sm:hidden">📊</span>
+                    <span class="hidden sm:block">📊 Dashboard</span>
+                </button>
+                <button onclick="showTab('customers')" id="tab-customers" class="tab-button flex-shrink-0 py-3 px-3 sm:px-4 border-b-2 border-transparent text-gray-500 hover:text-gray-700 text-sm touch-target">
+                    <span class="block sm:hidden">👥</span>
+                    <span class="hidden sm:block">👥 Pelanggan</span>
+                </button>
+                <button onclick="showTab('orders')" id="tab-orders" class="tab-button flex-shrink-0 py-3 px-3 sm:px-4 border-b-2 border-transparent text-gray-500 hover:text-gray-700 text-sm touch-target">
+                    <span class="block sm:hidden">📋</span>
+                    <span class="hidden sm:block">📋 Pesanan</span>
+                </button>
+                <button onclick="showTab('services')" id="tab-services" class="tab-button flex-shrink-0 py-3 px-3 sm:px-4 border-b-2 border-transparent text-gray-500 hover:text-gray-700 text-sm touch-target">
+                    <span class="block sm:hidden">🧺</span>
+                    <span class="hidden sm:block">🧺 Layanan</span>
+                </button>
+                <button onclick="showTab('reports')" id="tab-reports" class="tab-button flex-shrink-0 py-3 px-3 sm:px-4 border-b-2 border-transparent text-gray-500 hover:text-gray-700 text-sm touch-target">
+                    <span class="block sm:hidden">📈</span>
+                    <span class="hidden sm:block">📈 Laporan</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard-content" class="tab-content fade-in">
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-1 sm:gap-4 mb-6">
+                <div class="bg-white rounded-lg shadow-md p-2 sm:p-3 border-l-4 border-blue-500 min-h-[80px] flex flex-col justify-between">
+                    <div class="flex items-center justify-center mb-1">
+                        <div class="bg-blue-100 p-1 rounded-full">
+                            <svg class="w-3 h-3 sm:w-4 sm:h-4 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-xs font-medium text-gray-600 mb-1 leading-tight">Pesanan Hari Ini</p>
+                        <p class="text-base sm:text-lg font-bold text-gray-900" id="today-orders">0</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md p-2 sm:p-3 border-l-4 border-green-500 min-h-[80px] flex flex-col justify-between">
+                    <div class="flex items-center justify-center mb-1">
+                        <div class="bg-green-100 p-1 rounded-full">
+                            <svg class="w-3 h-3 sm:w-4 sm:h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-xs font-medium text-gray-600 mb-1 leading-tight">Pendapatan</p>
+                        <p class="text-xs sm:text-sm font-bold text-gray-900" id="today-revenue">Rp 0</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md p-2 sm:p-3 border-l-4 border-yellow-500 min-h-[80px] flex flex-col justify-between">
+                    <div class="flex items-center justify-center mb-1">
+                        <div class="bg-yellow-100 p-1 rounded-full">
+                            <svg class="w-3 h-3 sm:w-4 sm:h-4 text-yellow-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-xs font-medium text-gray-600 mb-1 leading-tight">Dalam Proses</p>
+                        <p class="text-base sm:text-lg font-bold text-gray-900" id="processing-orders">0</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md p-2 sm:p-3 border-l-4 border-purple-500 min-h-[80px] flex flex-col justify-between">
+                    <div class="flex items-center justify-center mb-1">
+                        <div class="bg-purple-100 p-1 rounded-full">
+                            <svg class="w-3 h-3 sm:w-4 sm:h-4 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-xs font-medium text-gray-600 mb-1 leading-tight">Total Pelanggan</p>
+                        <p class="text-base sm:text-lg font-bold text-gray-900" id="total-customers">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Orders -->
+            <div class="bg-white rounded-lg shadow-md p-3 sm:p-6">
+                <h3 class="text-base sm:text-lg font-semibold text-gray-800 mb-4">Pesanan Terbaru</h3>
+                <div class="mobile-scroll">
+                    <table class="mobile-table min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">ID</th>
+                                <th class="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Pelanggan</th>
+                                <th class="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Layanan</th>
+                                <th class="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                                <th class="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Bayar</th>
+                                <th class="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200" id="recent-orders-table">
+                            <tr>
+                                <td colspan="6" class="px-3 sm:px-6 py-8 text-center text-gray-500 text-sm">Belum ada pesanan hari ini</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customers Tab -->
+        <div id="customers-content" class="tab-content hidden">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-6 gap-3">
+                    <h3 class="text-base sm:text-lg font-semibold text-gray-800">Manajemen Pelanggan</h3>
+                    <button onclick="showAddCustomerModal()" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-3 rounded-lg font-medium transition-colors touch-target text-sm">
+                        + Tambah Pelanggan
+                    </button>
+                </div>
+                
+                <div class="mb-4">
+                    <input type="text" placeholder="Cari pelanggan..." class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent mobile-input text-sm">
+                </div>
+
+                <div class="mobile-scroll">
+                    <table class="mobile-table min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Nama</th>
+                                <th class="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Telepon</th>
+                                <th class="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Alamat</th>
+                                <th class="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Total Pesanan</th>
+                                <th class="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200" id="customers-table">
+                            <tr>
+                                <td colspan="5" class="px-3 sm:px-6 py-8 text-center text-gray-500 text-sm">Belum ada pelanggan terdaftar</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders Tab -->
+        <div id="orders-content" class="tab-content hidden">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-lg font-semibold text-gray-800">Manajemen Pesanan</h3>
+                    <button onclick="showAddOrderModal()" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg font-medium transition-colors">
+                        + Pesanan Baru
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6">
+                    <select class="px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 mobile-input text-sm">
+                        <option>Semua Status</option>
+                        <option>Menunggu</option>
+                        <option>Proses</option>
+                        <option>Selesai</option>
+                        <option>Diambil</option>
+                    </select>
+                    <input type="date" class="px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 mobile-input text-sm">
+                    <input type="text" placeholder="Cari pesanan..." class="px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 mobile-input text-sm">
+                </div>
+
+                <div class="mobile-scroll">
+                    <table class="mobile-table min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">ID</th>
+                                <th class="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Pelanggan</th>
+                                <th class="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Layanan</th>
+                                <th class="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Berat (kg)</th>
+                                <th class="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                                <th class="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Pembayaran</th>
+                                <th class="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Total</th>
+                                <th class="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200" id="orders-table">
+                            <tr>
+                                <td colspan="8" class="px-3 sm:px-6 py-8 text-center text-gray-500 text-sm">Belum ada pesanan</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services Tab -->
+        <div id="services-content" class="tab-content hidden">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-lg font-semibold text-gray-800">Daftar Layanan</h3>
+                    <button onclick="showAddServiceModal()" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg font-medium transition-colors">
+                        + Tambah Layanan
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="services-grid">
+                    <div class="border border-gray-200 rounded-lg p-6 hover:shadow-md transition-shadow">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="text-lg font-semibold text-gray-800">Cuci Kering</h4>
+                            <span class="text-2xl">🧺</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Layanan cuci dan pengeringan pakaian</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-blue-600">Rp 5.000/kg</span>
+                            <div class="flex flex-col sm:flex-row gap-1 sm:gap-2">
+                                <button class="text-blue-600 hover:text-blue-800 touch-target text-sm" onclick="editService('Cuci Kering', 'Layanan cuci dan pengeringan pakaian', '5000', 'kg')">Edit</button>
+                                <button class="text-red-600 hover:text-red-800 touch-target text-sm" onclick="deleteService(this)">Hapus</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border border-gray-200 rounded-lg p-6 hover:shadow-md transition-shadow">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="text-lg font-semibold text-gray-800">Cuci Setrika</h4>
+                            <span class="text-2xl">👔</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Layanan cuci, kering, dan setrika</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-blue-600">Rp 7.000/kg</span>
+                            <div class="flex flex-col sm:flex-row gap-1 sm:gap-2">
+                                <button class="text-blue-600 hover:text-blue-800 touch-target text-sm" onclick="editService('Cuci Setrika', 'Layanan cuci, kering, dan setrika', '7000', 'kg')">Edit</button>
+                                <button class="text-red-600 hover:text-red-800 touch-target text-sm" onclick="deleteService(this)">Hapus</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border border-gray-200 rounded-lg p-6 hover:shadow-md transition-shadow">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="text-lg font-semibold text-gray-800">Dry Clean</h4>
+                            <span class="text-2xl">✨</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Layanan dry cleaning premium</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-blue-600">Rp 15.000/pcs</span>
+                            <div class="flex flex-col sm:flex-row gap-1 sm:gap-2">
+                                <button class="text-blue-600 hover:text-blue-800 touch-target text-sm" onclick="editService('Dry Clean', 'Layanan dry cleaning premium', '15000', 'pcs')">Edit</button>
+                                <button class="text-red-600 hover:text-red-800 touch-target text-sm" onclick="deleteService(this)">Hapus</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports Tab -->
+        <div id="reports-content" class="tab-content hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+                <div class="bg-white rounded-lg shadow-md p-4 sm:p-6">
+                    <h3 class="text-base sm:text-lg font-semibold text-gray-800 mb-4">Laporan Pendapatan</h3>
+                    <div class="space-y-3 sm:space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm sm:text-base text-gray-600">Hari Ini</span>
+                            <span class="font-semibold text-green-600 text-sm sm:text-base" data-report="today-revenue">Rp 0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm sm:text-base text-gray-600">Minggu Ini</span>
+                            <span class="font-semibold text-green-600 text-sm sm:text-base" data-report="weekly-revenue">Rp 0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm sm:text-base text-gray-600">Bulan Ini</span>
+                            <span class="font-semibold text-green-600 text-sm sm:text-base" data-report="monthly-revenue">Rp 0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm sm:text-base text-gray-600">Tahun Ini</span>
+                            <span class="font-semibold text-green-600 text-sm sm:text-base" data-report="yearly-revenue">Rp 0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-4 sm:p-6">
+                    <h3 class="text-base sm:text-lg font-semibold text-gray-800 mb-4">Statistik Pesanan</h3>
+                    <div class="space-y-3 sm:space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm sm:text-base text-gray-600">Total Pesanan</span>
+                            <span class="font-semibold text-sm sm:text-base" data-report="total-orders">0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm sm:text-base text-gray-600">Pesanan Selesai</span>
+                            <span class="font-semibold text-green-600 text-sm sm:text-base" data-report="completed-orders">0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm sm:text-base text-gray-600">Dalam Proses</span>
+                            <span class="font-semibold text-yellow-600 text-sm sm:text-base" data-report="processing-orders-report">0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm sm:text-base text-gray-600">Dibatalkan</span>
+                            <span class="font-semibold text-red-600 text-sm sm:text-base" data-report="cancelled-orders">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-4 sm:p-6 lg:col-span-2">
+                    <h3 class="text-base sm:text-lg font-semibold text-gray-800 mb-4">Layanan Terpopuler</h3>
+                    <div class="space-y-3 sm:space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2" data-service="Cuci Kering">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-xl sm:text-2xl">🧺</span>
+                                <span class="font-medium text-sm sm:text-base">Cuci Kering</span>
+                            </div>
+                            <div class="flex items-center space-x-3 sm:space-x-4">
+                                <div class="w-24 sm:w-32 bg-gray-200 rounded-full h-2">
+                                    <div class="bg-blue-500 h-2 rounded-full progress-bar" style="width: 0%"></div>
+                                </div>
+                                <span class="text-xs sm:text-sm text-gray-600 percentage">0%</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2" data-service="Cuci Setrika">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-xl sm:text-2xl">👔</span>
+                                <span class="font-medium text-sm sm:text-base">Cuci Setrika</span>
+                            </div>
+                            <div class="flex items-center space-x-3 sm:space-x-4">
+                                <div class="w-24 sm:w-32 bg-gray-200 rounded-full h-2">
+                                    <div class="bg-green-500 h-2 rounded-full progress-bar" style="width: 0%"></div>
+                                </div>
+                                <span class="text-xs sm:text-sm text-gray-600 percentage">0%</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2" data-service="Dry Clean">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-xl sm:text-2xl">✨</span>
+                                <span class="font-medium text-sm sm:text-base">Dry Clean</span>
+                            </div>
+                            <div class="flex items-center space-x-3 sm:space-x-4">
+                                <div class="w-24 sm:w-32 bg-gray-200 rounded-full h-2">
+                                    <div class="bg-purple-500 h-2 rounded-full progress-bar" style="width: 0%"></div>
+                                </div>
+                                <span class="text-xs sm:text-sm text-gray-600 percentage">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Customer Modal -->
+    <div id="addCustomerModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-lg p-4 sm:p-6 w-full max-w-md mobile-modal">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">Tambah Pelanggan Baru</h3>
+            <form onsubmit="addCustomer(event)">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Nama Lengkap</label>
+                        <input type="text" id="customerName" required class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 mobile-input">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Nomor Telepon</label>
+                        <input type="tel" id="customerPhone" required class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 mobile-input">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Alamat</label>
+                        <textarea id="customerAddress" required class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 mobile-input" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row justify-end space-y-2 sm:space-y-0 sm:space-x-3 mt-6">
+                    <button type="button" onclick="hideAddCustomerModal()" class="px-4 py-3 text-gray-600 border border-gray-300 rounded-lg hover:bg-gray-50 touch-target">
+                        Batal
+                    </button>
+                    <button type="submit" class="px-4 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 touch-target">
+                        Simpan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Order Modal -->
+    <div id="addOrderModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-lg p-4 sm:p-6 w-full max-w-md mobile-modal">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">Pesanan Baru</h3>
+            <form onsubmit="addOrder(event)">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Pelanggan</label>
+                        <select id="orderCustomer" required class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 mobile-input">
+                            <option value="">Pilih Pelanggan</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Layanan</label>
+                        <select id="orderService" required class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 mobile-input" onchange="calculateTotal()">
+                            <option value="">Pilih Layanan</option>
+                            <option value="Cuci Kering" data-price="5000">Cuci Kering - Rp 5.000/kg</option>
+                            <option value="Cuci Setrika" data-price="7000">Cuci Setrika - Rp 7.000/kg</option>
+                            <option value="Dry Clean" data-price="15000">Dry Clean - Rp 15.000/pcs</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Berat (kg)</label>
+                        <input type="number" id="orderWeight" required min="1" step="0.5" class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 mobile-input" onchange="calculateTotal()">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Total Harga</label>
+                        <input type="text" id="orderTotal" readonly class="w-full px-3 py-3 border border-gray-300 rounded-lg bg-gray-50 mobile-input">
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row justify-end space-y-2 sm:space-y-0 sm:space-x-3 mt-6">
+                    <button type="button" onclick="hideAddOrderModal()" class="px-4 py-3 text-gray-600 border border-gray-300 rounded-lg hover:bg-gray-50 touch-target">
+                        Batal
+                    </button>
+                    <button type="submit" class="px-4 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 touch-target">
+                        Buat Pesanan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Service Modal -->
+    <div id="addServiceModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-lg p-4 sm:p-6 w-full max-w-md mobile-modal">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">Tambah Layanan Baru</h3>
+            <form onsubmit="addService(event)">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Nama Layanan</label>
+                        <input type="text" id="serviceName" required class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 mobile-input">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Deskripsi</label>
+                        <textarea id="serviceDescription" required class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 mobile-input" rows="3"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Harga</label>
+                        <input type="number" id="servicePrice" required min="1000" step="500" class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 mobile-input">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Satuan</label>
+                        <select id="serviceUnit" required class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 mobile-input">
+                            <option value="kg">Per Kilogram (kg)</option>
+                            <option value="pcs">Per Pieces (pcs)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row justify-end space-y-2 sm:space-y-0 sm:space-x-3 mt-6">
+                    <button type="button" onclick="hideAddServiceModal()" class="px-4 py-3 text-gray-600 border border-gray-300 rounded-lg hover:bg-gray-50 touch-target">
+                        Batal
+                    </button>
+                    <button type="submit" class="px-4 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 touch-target">
+                        Simpan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-lg p-4 sm:p-6 w-full max-w-md mobile-modal">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">Proses Pembayaran</h3>
+            <div id="paymentContent" class="space-y-4">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+            <div class="flex flex-col sm:flex-row justify-end space-y-2 sm:space-y-0 sm:space-x-3 mt-6">
+                <button onclick="hidePaymentModal()" class="px-4 py-3 text-gray-600 border border-gray-300 rounded-lg hover:bg-gray-50 touch-target">
+                    Batal
+                </button>
+                <button onclick="processPayment()" class="px-4 py-3 bg-green-500 text-white rounded-lg hover:bg-green-600 touch-target">
+                    Konfirmasi Bayar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Detail Modal -->
+    <div id="orderDetailModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-lg p-4 sm:p-6 w-full max-w-lg mobile-modal">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-semibold text-gray-800">Detail Pesanan</h3>
+                <button onclick="hideOrderDetailModal()" class="text-gray-400 hover:text-gray-600 touch-target">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div id="orderDetailContent" class="space-y-4">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+            <div class="flex flex-col sm:flex-row justify-end space-y-2 sm:space-y-0 sm:space-x-3 mt-6">
+                <button onclick="hideOrderDetailModal()" class="px-4 py-3 text-gray-600 border border-gray-300 rounded-lg hover:bg-gray-50 touch-target">
+                    Tutup
+                </button>
+                <button onclick="printOrderFromDetail()" class="px-4 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 touch-target">
+                    Print Struk
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // PWA Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                const swScript = `
+                    const CACHE_NAME = 'washpoint-v1';
+                    const urlsToCache = [
+                        '/',
+                        'https://cdn.tailwindcss.com'
+                    ];
+
+                    self.addEventListener('install', event => {
+                        event.waitUntil(
+                            caches.open(CACHE_NAME)
+                                .then(cache => cache.addAll(urlsToCache))
+                        );
+                    });
+
+                    self.addEventListener('fetch', event => {
+                        event.respondWith(
+                            caches.match(event.request)
+                                .then(response => {
+                                    if (response) {
+                                        return response;
+                                    }
+                                    return fetch(event.request);
+                                })
+                        );
+                    });
+                `;
+                
+                const blob = new Blob([swScript], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(blob);
+                
+                navigator.serviceWorker.register(swUrl)
+                    .then(registration => {
+                        console.log('SW registered: ', registration);
+                    })
+                    .catch(registrationError => {
+                        console.log('SW registration failed: ', registrationError);
+                    });
+            });
+        }
+
+        // PWA Install Prompt
+        let deferredPrompt;
+        const installButton = document.getElementById('installButton');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            installButton.classList.add('show');
+        });
+
+        installButton.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                console.log(`User response to the install prompt: ${outcome}`);
+                deferredPrompt = null;
+                installButton.classList.remove('show');
+            }
+        });
+
+        window.addEventListener('appinstalled', () => {
+            installButton.classList.remove('show');
+            console.log('PWA was installed');
+        });
+
+        // Splash Screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('splashScreen').style.display = 'none';
+            }, 2000);
+        });
+
+        // Tab Management
+        function showTab(tabName) {
+            // Hide all tab contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.add('hidden'));
+            
+            // Show selected tab content
+            document.getElementById(tabName + '-content').classList.remove('hidden');
+            
+            // Update tab buttons
+            const buttons = document.querySelectorAll('.tab-button');
+            buttons.forEach(button => {
+                button.classList.remove('border-blue-500', 'text-blue-600');
+                button.classList.add('border-transparent', 'text-gray-500');
+            });
+            
+            document.getElementById('tab-' + tabName).classList.remove('border-transparent', 'text-gray-500');
+            document.getElementById('tab-' + tabName).classList.add('border-blue-500', 'text-blue-600');
+        }
+
+        // Modal Management
+        function showAddCustomerModal() {
+            document.getElementById('addCustomerModal').classList.remove('hidden');
+            document.getElementById('addCustomerModal').classList.add('flex');
+        }
+
+        function hideAddCustomerModal() {
+            document.getElementById('addCustomerModal').classList.add('hidden');
+            document.getElementById('addCustomerModal').classList.remove('flex');
+        }
+
+        function showAddOrderModal() {
+            document.getElementById('addOrderModal').classList.remove('hidden');
+            document.getElementById('addOrderModal').classList.add('flex');
+        }
+
+        function hideAddOrderModal() {
+            document.getElementById('addOrderModal').classList.add('hidden');
+            document.getElementById('addOrderModal').classList.remove('flex');
+        }
+
+        function showAddServiceModal() {
+            document.getElementById('addServiceModal').classList.remove('hidden');
+            document.getElementById('addServiceModal').classList.add('flex');
+        }
+
+        function hideAddServiceModal() {
+            document.getElementById('addServiceModal').classList.add('hidden');
+            document.getElementById('addServiceModal').classList.remove('flex');
+        }
+
+        function showPaymentModal() {
+            document.getElementById('paymentModal').classList.remove('hidden');
+            document.getElementById('paymentModal').classList.add('flex');
+        }
+
+        function hidePaymentModal() {
+            document.getElementById('paymentModal').classList.add('hidden');
+            document.getElementById('paymentModal').classList.remove('flex');
+        }
+
+        function showOrderDetailModal() {
+            document.getElementById('orderDetailModal').classList.remove('hidden');
+            document.getElementById('orderDetailModal').classList.add('flex');
+        }
+
+        function hideOrderDetailModal() {
+            document.getElementById('orderDetailModal').classList.add('hidden');
+            document.getElementById('orderDetailModal').classList.remove('flex');
+        }
+
+        // Global data storage
+        let dashboardData = {
+            todayOrders: 0,
+            todayRevenue: 0,
+            processingOrders: 0,
+            totalCustomers: 0,
+            totalOrders: 0,
+            completedOrders: 0,
+            cancelledOrders: 0,
+            monthlyRevenue: 0,
+            yearlyRevenue: 0,
+            weeklyRevenue: 0,
+            paidRevenue: 0,
+            unpaidRevenue: 0,
+            services: {
+                'Cuci Kering': { count: 0, percentage: 0 },
+                'Cuci Setrika': { count: 0, percentage: 0 },
+                'Dry Clean': { count: 0, percentage: 0 }
+            }
+        };
+
+        let currentPaymentData = {};
+
+        // Update dashboard displays
+        function updateDashboard() {
+            document.getElementById('today-orders').textContent = dashboardData.todayOrders;
+            document.getElementById('today-revenue').textContent = 'Rp ' + dashboardData.todayRevenue.toLocaleString('id-ID');
+            document.getElementById('processing-orders').textContent = dashboardData.processingOrders;
+            document.getElementById('total-customers').textContent = dashboardData.totalCustomers;
+            
+            // Update reports
+            updateReports();
+        }
+
+        function updateReports() {
+            // Update revenue report
+            document.querySelector('[data-report="today-revenue"]').textContent = 'Rp ' + dashboardData.todayRevenue.toLocaleString('id-ID');
+            document.querySelector('[data-report="weekly-revenue"]').textContent = 'Rp ' + dashboardData.weeklyRevenue.toLocaleString('id-ID');
+            document.querySelector('[data-report="monthly-revenue"]').textContent = 'Rp ' + dashboardData.monthlyRevenue.toLocaleString('id-ID');
+            document.querySelector('[data-report="yearly-revenue"]').textContent = 'Rp ' + dashboardData.yearlyRevenue.toLocaleString('id-ID');
+            
+            // Update order statistics
+            document.querySelector('[data-report="total-orders"]').textContent = dashboardData.totalOrders.toLocaleString('id-ID');
+            document.querySelector('[data-report="completed-orders"]').textContent = dashboardData.completedOrders.toLocaleString('id-ID');
+            document.querySelector('[data-report="processing-orders-report"]').textContent = dashboardData.processingOrders;
+            document.querySelector('[data-report="cancelled-orders"]').textContent = dashboardData.cancelledOrders;
+            
+            // Update service popularity
+            Object.keys(dashboardData.services).forEach(serviceName => {
+                const service = dashboardData.services[serviceName];
+                const progressBar = document.querySelector(`[data-service="${serviceName}"] .progress-bar`);
+                const percentage = document.querySelector(`[data-service="${serviceName}"] .percentage`);
+                if (progressBar && percentage) {
+                    progressBar.style.width = service.percentage + '%';
+                    percentage.textContent = service.percentage + '%';
+                }
+            });
+        }
+
+        // Form Handlers
+        function addCustomer(event) {
+            event.preventDefault();
+            const name = document.getElementById('customerName').value;
+            const phone = document.getElementById('customerPhone').value;
+            const address = document.getElementById('customerAddress').value;
+            
+            // Add to customers table
+            const table = document.getElementById('customers-table');
+            
+            // Remove empty state row if exists
+            const emptyRow = table.querySelector('td[colspan="5"]');
+            if (emptyRow) {
+                emptyRow.parentElement.remove();
+            }
+            
+            const row = table.insertRow();
+            row.innerHTML = `
+                <td class="px-3 sm:px-6 py-4 text-sm font-medium text-gray-900">${name}</td>
+                <td class="px-3 sm:px-6 py-4 text-sm text-gray-900">${phone}</td>
+                <td class="px-3 sm:px-6 py-4 text-sm text-gray-900">${address}</td>
+                <td class="px-3 sm:px-6 py-4 text-sm text-gray-900">0</td>
+                <td class="px-3 sm:px-6 py-4 text-sm">
+                    <button class="text-blue-600 hover:text-blue-800 mr-2 sm:mr-3 touch-target" onclick="editCustomer('${name}', '${phone}', '${address}')">Edit</button>
+                    <button class="text-red-600 hover:text-red-800 touch-target" onclick="deleteCustomer(this)">Hapus</button>
+                </td>
+            `;
+            
+            // Add to order customer dropdown
+            const orderSelect = document.getElementById('orderCustomer');
+            const option = document.createElement('option');
+            option.value = name;
+            option.textContent = name;
+            orderSelect.appendChild(option);
+            
+            // Update dashboard data
+            dashboardData.totalCustomers++;
+            updateDashboard();
+            
+            // Reset form and close modal
+            event.target.reset();
+            hideAddCustomerModal();
+            
+            alert('Pelanggan berhasil ditambahkan!');
+        }
+
+        function addOrder(event) {
+            event.preventDefault();
+            const customer = document.getElementById('orderCustomer').value;
+            const service = document.getElementById('orderService').value;
+            const weight = document.getElementById('orderWeight').value;
+            const total = document.getElementById('orderTotal').value;
+            
+            // Generate order ID
+            const orderId = '#' + String(Math.floor(Math.random() * 1000)).padStart(3, '0');
+            
+            // Add to orders table
+            const table = document.getElementById('orders-table');
+            
+            // Remove empty state row if exists
+            const emptyRow = table.querySelector('td[colspan="7"]');
+            if (emptyRow) {
+                emptyRow.parentElement.remove();
+            }
+            
+            const row = table.insertRow();
+            row.innerHTML = `
+                <td class="px-3 sm:px-6 py-4 text-sm text-gray-900">${orderId}</td>
+                <td class="px-3 sm:px-6 py-4 text-sm text-gray-900">${customer}</td>
+                <td class="px-3 sm:px-6 py-4 text-sm text-gray-900">${service}</td>
+                <td class="px-3 sm:px-6 py-4 text-sm text-gray-900">${weight}</td>
+                <td class="px-3 sm:px-6 py-4">
+                    <select class="px-2 py-2 text-xs border rounded mobile-input" onchange="updateOrderStatus(this, '${orderId}')">
+                        <option selected>Menunggu</option>
+                        <option>Proses</option>
+                        <option>Selesai</option>
+                        <option>Diambil</option>
+                    </select>
+                </td>
+                <td class="px-3 sm:px-6 py-4">
+                    <span class="px-2 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-800 payment-status" data-order="${orderId}">Belum Bayar</span>
+                </td>
+                <td class="px-3 sm:px-6 py-4 text-sm text-gray-900">${total}</td>
+                <td class="px-3 sm:px-6 py-4 text-xs sm:text-sm">
+                    <div class="flex flex-col sm:flex-row gap-1 sm:gap-2">
+                        <button class="text-blue-600 hover:text-blue-800 touch-target" onclick="showOrderDetail('${orderId}', '${customer}', '${service}', '${weight}', 'Menunggu', '${total}', 'Belum Bayar')">Detail</button>
+                        <button class="text-green-600 hover:text-green-800 touch-target" onclick="showPaymentDetail('${orderId}', '${customer}', '${service}', '${total}')">Bayar</button>
+                        <button class="text-purple-600 hover:text-purple-800 touch-target" onclick="printOrder('${orderId}')">Print</button>
+                    </div>
+                </td>
+            `;
+            
+            // Add to recent orders table on dashboard
+            addToRecentOrders(orderId, customer, service, 'Menunggu', 'Belum Bayar', total);
+            
+            // Update dashboard data
+            dashboardData.todayOrders++;
+            dashboardData.totalOrders++;
+            dashboardData.todayRevenue += parseInt(total.replace(/[^\d]/g, ''));
+            dashboardData.weeklyRevenue += parseInt(total.replace(/[^\d]/g, ''));
+            dashboardData.monthlyRevenue += parseInt(total.replace(/[^\d]/g, ''));
+            dashboardData.yearlyRevenue += parseInt(total.replace(/[^\d]/g, ''));
+            
+            // Update service statistics
+            if (dashboardData.services[service]) {
+                dashboardData.services[service].count++;
+                // Recalculate percentages
+                const totalServiceOrders = Object.values(dashboardData.services).reduce((sum, s) => sum + s.count, 0);
+                Object.keys(dashboardData.services).forEach(serviceName => {
+                    dashboardData.services[serviceName].percentage = Math.round((dashboardData.services[serviceName].count / totalServiceOrders) * 100);
+                });
+            }
+            
+            updateDashboard();
+            
+            // Reset form and close modal
+            event.target.reset();
+            hideAddOrderModal();
+            
+            alert('Pesanan berhasil dibuat!');
+        }
+
+        function addToRecentOrders(id, customer, service, status, paymentStatus, total) {
+            const recentTable = document.getElementById('recent-orders-table');
+            const newRow = recentTable.insertRow(0); // Insert at top
+            newRow.innerHTML = `
+                <td class="px-6 py-4 text-sm text-gray-900">${id}</td>
+                <td class="px-6 py-4 text-sm text-gray-900">${customer}</td>
+                <td class="px-6 py-4 text-sm text-gray-900">${service}</td>
+                <td class="px-6 py-4"><span class="px-2 py-1 text-xs font-semibold rounded-full ${getStatusColorClass(status)}">${status}</span></td>
+                <td class="px-6 py-4"><span class="px-2 py-1 text-xs font-semibold rounded-full ${getPaymentColorClass(paymentStatus)}">${paymentStatus}</span></td>
+                <td class="px-6 py-4 text-sm text-gray-900">${total}</td>
+            `;
+            
+            // Keep only last 5 recent orders
+            while (recentTable.rows.length > 5) {
+                recentTable.deleteRow(recentTable.rows.length - 1);
+            }
+        }
+
+        function getStatusColorClass(status) {
+            switch(status) {
+                case 'Menunggu': return 'bg-gray-100 text-gray-800';
+                case 'Proses': return 'bg-yellow-100 text-yellow-800';
+                case 'Selesai': return 'bg-green-100 text-green-800';
+                case 'Diambil': return 'bg-blue-100 text-blue-800';
+                default: return 'bg-gray-100 text-gray-800';
+            }
+        }
+
+        function getPaymentColorClass(paymentStatus) {
+            switch(paymentStatus) {
+                case 'Belum Bayar': return 'bg-red-100 text-red-800';
+                case 'Lunas': return 'bg-green-100 text-green-800';
+                case 'Sebagian': return 'bg-yellow-100 text-yellow-800';
+                default: return 'bg-red-100 text-red-800';
+            }
+        }
+
+        function addService(event) {
+            event.preventDefault();
+            const name = document.getElementById('serviceName').value;
+            const description = document.getElementById('serviceDescription').value;
+            const price = document.getElementById('servicePrice').value;
+            const unit = document.getElementById('serviceUnit').value;
+            
+            // Add to services grid
+            const grid = document.getElementById('services-grid');
+            const serviceCard = document.createElement('div');
+            serviceCard.className = 'border border-gray-200 rounded-lg p-6 hover:shadow-md transition-shadow';
+            serviceCard.innerHTML = `
+                <div class="flex items-center justify-between mb-4">
+                    <h4 class="text-lg font-semibold text-gray-800">${name}</h4>
+                    <span class="text-2xl">🧺</span>
+                </div>
+                <p class="text-gray-600 mb-4">${description}</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-xl font-bold text-blue-600">Rp ${parseInt(price).toLocaleString('id-ID')}/${unit}</span>
+                    <div class="space-x-2">
+                        <button class="text-blue-600 hover:text-blue-800">Edit</button>
+                        <button class="text-red-600 hover:text-red-800">Hapus</button>
+                    </div>
+                </div>
+            `;
+            grid.appendChild(serviceCard);
+            
+            // Reset form and close modal
+            event.target.reset();
+            hideAddServiceModal();
+            
+            alert('Layanan berhasil ditambahkan!');
+        }
+
+        function calculateTotal() {
+            const serviceSelect = document.getElementById('orderService');
+            const weightInput = document.getElementById('orderWeight');
+            const totalInput = document.getElementById('orderTotal');
+            
+            if (serviceSelect.value && weightInput.value) {
+                const price = parseInt(serviceSelect.selectedOptions[0].dataset.price);
+                const weight = parseFloat(weightInput.value);
+                const total = price * weight;
+                totalInput.value = 'Rp ' + total.toLocaleString('id-ID');
+            }
+        }
+
+        function updateOrderStatus(select, orderId) {
+            const status = select.value;
+            const previousStatus = select.dataset.previousStatus || 'Menunggu';
+            
+            // Update dashboard data based on status changes
+            if (previousStatus === 'Proses' && status !== 'Proses') {
+                dashboardData.processingOrders--;
+            } else if (previousStatus !== 'Proses' && status === 'Proses') {
+                dashboardData.processingOrders++;
+            }
+            
+            if (status === 'Selesai' && previousStatus !== 'Selesai') {
+                dashboardData.completedOrders++;
+            } else if (status !== 'Selesai' && previousStatus === 'Selesai') {
+                dashboardData.completedOrders--;
+            }
+            
+            // Store current status for next change
+            select.dataset.previousStatus = status;
+            
+            // Update recent orders table status if this order is visible there
+            updateRecentOrderStatus(orderId, status);
+            
+            updateDashboard();
+            alert(`Status pesanan ${orderId} diubah menjadi: ${status}`);
+        }
+
+        function updateRecentOrderStatus(orderId, newStatus) {
+            const recentTable = document.getElementById('recent-orders-table');
+            for (let row of recentTable.rows) {
+                if (row.cells[0] && row.cells[0].textContent === orderId) {
+                    const statusCell = row.cells[3];
+                    statusCell.innerHTML = `<span class="px-2 py-1 text-xs font-semibold rounded-full ${getStatusColorClass(newStatus)}">${newStatus}</span>`;
+                    break;
+                }
+            }
+        }
+
+        // Payment Functions
+        function showPaymentDetail(orderId, customer, service, total) {
+            currentPaymentData = { orderId, customer, service, total };
+            
+            const paymentContent = document.getElementById('paymentContent');
+            paymentContent.innerHTML = `
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <p class="text-sm text-gray-600">ID Pesanan</p>
+                            <p class="font-semibold text-gray-900">${orderId}</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Pelanggan</p>
+                            <p class="font-semibold text-gray-900">${customer}</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Layanan</p>
+                            <p class="font-semibold text-gray-900">${service}</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Total Tagihan</p>
+                            <p class="font-semibold text-green-600 text-lg">${total}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Metode Pembayaran</label>
+                        <select id="paymentMethod" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <option value="cash">Tunai</option>
+                            <option value="transfer">Transfer Bank</option>
+                            <option value="ewallet">E-Wallet</option>
+                            <option value="debit">Kartu Debit</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Jumlah Bayar</label>
+                        <input type="number" id="paymentAmount" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" 
+                               value="${parseInt(total.replace(/[^\d]/g, ''))}" min="0">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Catatan (Opsional)</label>
+                        <textarea id="paymentNote" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" 
+                                  rows="2" placeholder="Catatan pembayaran..."></textarea>
+                    </div>
+                </div>
+            `;
+            
+            showPaymentModal();
+        }
+
+        function processPayment() {
+            const orderId = currentPaymentData.orderId;
+            const totalAmount = parseInt(currentPaymentData.total.replace(/[^\d]/g, ''));
+            const paidAmount = parseInt(document.getElementById('paymentAmount').value);
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            const paymentNote = document.getElementById('paymentNote').value;
+            
+            if (paidAmount <= 0) {
+                alert('Jumlah pembayaran harus lebih dari 0!');
+                return;
+            }
+            
+            let paymentStatus;
+            if (paidAmount >= totalAmount) {
+                paymentStatus = 'Lunas';
+                dashboardData.paidRevenue += totalAmount;
+            } else {
+                paymentStatus = 'Sebagian';
+                dashboardData.paidRevenue += paidAmount;
+                dashboardData.unpaidRevenue += (totalAmount - paidAmount);
+            }
+            
+            // Update payment status in orders table
+            const paymentStatusElement = document.querySelector(`[data-order="${orderId}"]`);
+            if (paymentStatusElement) {
+                paymentStatusElement.textContent = paymentStatus;
+                paymentStatusElement.className = `px-2 py-1 text-xs font-semibold rounded-full ${getPaymentColorClass(paymentStatus)}`;
+            }
+            
+            // Update recent orders table
+            updateRecentOrderPayment(orderId, paymentStatus);
+            
+            // Calculate change if overpaid
+            const change = paidAmount > totalAmount ? paidAmount - totalAmount : 0;
+            
+            hidePaymentModal();
+            
+            // Show payment confirmation
+            let confirmMessage = `Pembayaran berhasil diproses!\n\n`;
+            confirmMessage += `ID Pesanan: ${orderId}\n`;
+            confirmMessage += `Total Tagihan: ${currentPaymentData.total}\n`;
+            confirmMessage += `Jumlah Bayar: Rp ${paidAmount.toLocaleString('id-ID')}\n`;
+            confirmMessage += `Metode: ${getPaymentMethodName(paymentMethod)}\n`;
+            confirmMessage += `Status: ${paymentStatus}\n`;
+            if (change > 0) {
+                confirmMessage += `Kembalian: Rp ${change.toLocaleString('id-ID')}\n`;
+            }
+            
+            alert(confirmMessage);
+            
+            // Print payment receipt
+            printPaymentReceipt(orderId, currentPaymentData, paidAmount, paymentMethod, paymentStatus, change);
+        }
+
+        function getPaymentMethodName(method) {
+            switch(method) {
+                case 'cash': return 'Tunai';
+                case 'transfer': return 'Transfer Bank';
+                case 'ewallet': return 'E-Wallet';
+                case 'debit': return 'Kartu Debit';
+                default: return 'Tunai';
+            }
+        }
+
+        function updateRecentOrderPayment(orderId, paymentStatus) {
+            const recentTable = document.getElementById('recent-orders-table');
+            for (let row of recentTable.rows) {
+                if (row.cells[0] && row.cells[0].textContent === orderId) {
+                    const paymentCell = row.cells[4];
+                    paymentCell.innerHTML = `<span class="px-2 py-1 text-xs font-semibold rounded-full ${getPaymentColorClass(paymentStatus)}">${paymentStatus}</span>`;
+                    break;
+                }
+            }
+        }
+
+        function printPaymentReceipt(orderId, orderData, paidAmount, paymentMethod, paymentStatus, change) {
+            const today = new Date();
+            const totalAmount = parseInt(orderData.total.replace(/[^\d]/g, ''));
+            const receiptNumber = 'WP' + today.getFullYear().toString().substr(-2) + 
+                                 String(today.getMonth() + 1).padStart(2, '0') + 
+                                 String(today.getDate()).padStart(2, '0') + 
+                                 String(Math.floor(Math.random() * 10000)).padStart(4, '0');
+            
+            const printContent = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Struk Pembayaran ${orderId}</title>
+                    <style>
+                        body { 
+                            font-family: 'Courier New', monospace; 
+                            font-size: 12px; 
+                            line-height: 1.3;
+                            padding: 10px; 
+                            max-width: 300px; 
+                            margin: 0 auto; 
+                            background: white;
+                        }
+                        .header { text-align: center; margin-bottom: 15px; }
+                        .store-name { font-size: 16px; font-weight: bold; margin: 0; }
+                        .store-info { font-size: 10px; margin: 2px 0; }
+                        .divider { 
+                            border: none; 
+                            border-top: 1px dashed #000; 
+                            margin: 10px 0; 
+                        }
+                        .receipt-info { margin: 8px 0; }
+                        .receipt-info div { 
+                            display: flex; 
+                            justify-content: space-between; 
+                            margin: 2px 0; 
+                        }
+                        .item-line {
+                            display: flex;
+                            justify-content: space-between;
+                            margin: 3px 0;
+                            font-weight: bold;
+                        }
+                        .payment-section {
+                            margin: 10px 0;
+                            border-top: 1px solid #000;
+                            border-bottom: 1px solid #000;
+                            padding: 5px 0;
+                        }
+                        .payment-line {
+                            display: flex;
+                            justify-content: space-between;
+                            margin: 2px 0;
+                        }
+                        .total-line {
+                            font-weight: bold;
+                            font-size: 14px;
+                            border-top: 1px solid #000;
+                            padding-top: 3px;
+                            margin-top: 5px;
+                        }
+                        .footer { 
+                            text-align: center; 
+                            font-size: 10px; 
+                            margin-top: 15px; 
+                        }
+                        .thank-you {
+                            text-align: center;
+                            font-weight: bold;
+                            margin: 10px 0;
+                        }
+                        .barcode {
+                            text-align: center;
+                            font-family: 'Courier New', monospace;
+                            font-size: 8px;
+                            margin: 10px 0;
+                            letter-spacing: 1px;
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <div class="store-name">WASHPOINT BY FAUZAN DEMO</div>
+                        <div class="store-info">Jl. Laundry Bersih No. 123</div>
+                        <div class="store-info">Telp: (021) 1234-5678</div>
+                        <div class="store-info">NPWP: 12.345.678.9-012.000</div>
+                    </div>
+                    
+                    <hr class="divider">
+                    
+                    <div class="receipt-info">
+                        <div><span>No. Struk:</span><span>${receiptNumber}</span></div>
+                        <div><span>Kasir:</span><span>Admin</span></div>
+                        <div><span>Tanggal:</span><span>${today.toLocaleDateString('id-ID')}</span></div>
+                        <div><span>Waktu:</span><span>${today.toLocaleTimeString('id-ID')}</span></div>
+                    </div>
+                    
+                    <hr class="divider">
+                    
+                    <div class="receipt-info">
+                        <div><span>ID Pesanan:</span><span>${orderId}</span></div>
+                        <div><span>Pelanggan:</span><span>${orderData.customer}</span></div>
+                    </div>
+                    
+                    <hr class="divider">
+                    
+                    <div class="item-line">
+                        <span>${orderData.service}</span>
+                        <span>${orderData.total}</span>
+                    </div>
+                    
+                    <hr class="divider">
+                    
+                    <div class="payment-section">
+                        <div class="payment-line total-line">
+                            <span>TOTAL BELANJA:</span>
+                            <span>${orderData.total}</span>
+                        </div>
+                        <div class="payment-line">
+                            <span>${getPaymentMethodName(paymentMethod).toUpperCase()}:</span>
+                            <span>Rp ${paidAmount.toLocaleString('id-ID')}</span>
+                        </div>
+                        ${change > 0 ? `<div class="payment-line">
+                            <span>KEMBALIAN:</span>
+                            <span>Rp ${change.toLocaleString('id-ID')}</span>
+                        </div>` : ''}
+                        <div class="payment-line">
+                            <span>STATUS:</span>
+                            <span>${paymentStatus.toUpperCase()}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="thank-you">
+                        TERIMA KASIH
+                    </div>
+                    
+                    <div class="footer">
+                        <div>Barang yang sudah dibeli</div>
+                        <div>tidak dapat dikembalikan</div>
+                        <div>kecuali ada perjanjian</div>
+                        <div style="margin-top: 8px;">Simpan struk ini sebagai</div>
+                        <div>bukti pembayaran yang sah</div>
+                    </div>
+                    
+                    <div class="barcode">
+                        ||||| |||| | ||| |||| |||||
+                        ${receiptNumber}
+                    </div>
+                </body>
+                </html>
+            `;
+            
+            const printWindow = window.open('', '_blank', 'width=500,height=600');
+            printWindow.document.write(printContent);
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        // Additional Functions
+        function editCustomer(name, phone, address) {
+            document.getElementById('customerName').value = name;
+            document.getElementById('customerPhone').value = phone;
+            document.getElementById('customerAddress').value = address;
+            showAddCustomerModal();
+        }
+
+        function deleteCustomer(button) {
+            if (confirm('Apakah Anda yakin ingin menghapus pelanggan ini?')) {
+                const row = button.closest('tr');
+                const customerName = row.cells[0].textContent;
+                
+                // Remove from customer dropdown
+                const orderSelect = document.getElementById('orderCustomer');
+                for (let i = 0; i < orderSelect.options.length; i++) {
+                    if (orderSelect.options[i].value === customerName) {
+                        orderSelect.remove(i);
+                        break;
+                    }
+                }
+                
+                row.remove();
+                
+                // Update dashboard data
+                dashboardData.totalCustomers--;
+                updateDashboard();
+                
+                alert('Pelanggan berhasil dihapus!');
+            }
+        }
+
+        function editService(name, description, price, unit) {
+            document.getElementById('serviceName').value = name;
+            document.getElementById('serviceDescription').value = description;
+            document.getElementById('servicePrice').value = price;
+            document.getElementById('serviceUnit').value = unit;
+            showAddServiceModal();
+        }
+
+        function deleteService(button) {
+            if (confirm('Apakah Anda yakin ingin menghapus layanan ini?')) {
+                const serviceCard = button.closest('.border');
+                serviceCard.remove();
+                alert('Layanan berhasil dihapus!');
+            }
+        }
+
+        let currentOrderData = {};
+
+        function showOrderDetail(id, customer, service, weight, status, total, paymentStatus = 'Belum Bayar') {
+            currentOrderData = { id, customer, service, weight, status, total, paymentStatus };
+            
+            const today = new Date();
+            const estimatedDate = new Date(today.getTime() + 3*24*60*60*1000);
+            
+            const detailContent = document.getElementById('orderDetailContent');
+            detailContent.innerHTML = `
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <p class="text-sm text-gray-600">ID Pesanan</p>
+                            <p class="font-semibold text-gray-900">${id}</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Status</p>
+                            <span class="px-2 py-1 text-xs font-semibold rounded-full ${getStatusColor(status)}">${status}</span>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Pembayaran</p>
+                            <span class="px-2 py-1 text-xs font-semibold rounded-full ${getPaymentColorClass(paymentStatus)}">${paymentStatus}</span>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Pelanggan</p>
+                            <p class="font-semibold text-gray-900">${customer}</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Layanan</p>
+                            <p class="font-semibold text-gray-900">${service}</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Berat</p>
+                            <p class="font-semibold text-gray-900">${weight} kg</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Total Harga</p>
+                            <p class="font-semibold text-green-600">${total}</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Tanggal Masuk</p>
+                            <p class="font-semibold text-gray-900">${today.toLocaleDateString('id-ID')}</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Estimasi Selesai</p>
+                            <p class="font-semibold text-gray-900">${estimatedDate.toLocaleDateString('id-ID')}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="border-t pt-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">Catatan Pesanan</h4>
+                    <p class="text-sm text-gray-600">Pesanan akan diproses sesuai dengan standar kualitas Washpoint by Fauzan Demo. Harap simpan struk ini sebagai bukti pengambilan.</p>
+                </div>
+            `;
+            
+            showOrderDetailModal();
+        }
+
+        function getStatusColor(status) {
+            switch(status) {
+                case 'Menunggu': return 'bg-gray-100 text-gray-800';
+                case 'Proses': return 'bg-yellow-100 text-yellow-800';
+                case 'Selesai': return 'bg-green-100 text-green-800';
+                case 'Diambil': return 'bg-blue-100 text-blue-800';
+                default: return 'bg-gray-100 text-gray-800';
+            }
+        }
+
+        function printOrderFromDetail() {
+            if (currentOrderData.id) {
+                printOrder(currentOrderData.id);
+            }
+        }
+
+        function printOrder(orderId) {
+            // Get order data from current order or find in table
+            let orderData = currentOrderData;
+            if (!orderData.id || orderData.id !== orderId) {
+                // Find order in table if not current
+                const rows = document.querySelectorAll('#orders-table tr');
+                for (let row of rows) {
+                    if (row.cells[0] && row.cells[0].textContent === orderId) {
+                        orderData = {
+                            id: orderId,
+                            customer: row.cells[1].textContent,
+                            service: row.cells[2].textContent,
+                            weight: row.cells[3].textContent,
+                            status: row.cells[4].querySelector('select').value,
+                            total: row.cells[6].textContent
+                        };
+                        break;
+                    }
+                }
+            }
+            
+            const today = new Date();
+            const estimatedDate = new Date(today.getTime() + 3*24*60*60*1000);
+            const receiptNumber = 'WP' + today.getFullYear().toString().substr(-2) + 
+                                 String(today.getMonth() + 1).padStart(2, '0') + 
+                                 String(today.getDate()).padStart(2, '0') + 
+                                 String(Math.floor(Math.random() * 10000)).padStart(4, '0');
+            
+            const printContent = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Struk Pesanan ${orderId}</title>
+                    <style>
+                        body { 
+                            font-family: 'Courier New', monospace; 
+                            font-size: 12px; 
+                            line-height: 1.3;
+                            padding: 10px; 
+                            max-width: 300px; 
+                            margin: 0 auto; 
+                            background: white;
+                        }
+                        .header { text-align: center; margin-bottom: 15px; }
+                        .store-name { font-size: 16px; font-weight: bold; margin: 0; }
+                        .store-info { font-size: 10px; margin: 2px 0; }
+                        .divider { 
+                            border: none; 
+                            border-top: 1px dashed #000; 
+                            margin: 10px 0; 
+                        }
+                        .receipt-info { margin: 8px 0; }
+                        .receipt-info div { 
+                            display: flex; 
+                            justify-content: space-between; 
+                            margin: 2px 0; 
+                        }
+                        .service-section {
+                            margin: 10px 0;
+                            border-top: 1px solid #000;
+                            border-bottom: 1px solid #000;
+                            padding: 5px 0;
+                        }
+                        .service-line {
+                            display: flex;
+                            justify-content: space-between;
+                            margin: 3px 0;
+                            font-weight: bold;
+                        }
+                        .total-line {
+                            font-weight: bold;
+                            font-size: 14px;
+                            border-top: 1px solid #000;
+                            padding-top: 3px;
+                            margin-top: 5px;
+                            display: flex;
+                            justify-content: space-between;
+                        }
+                        .footer { 
+                            text-align: center; 
+                            font-size: 10px; 
+                            margin-top: 15px; 
+                        }
+                        .thank-you {
+                            text-align: center;
+                            font-weight: bold;
+                            margin: 10px 0;
+                        }
+                        .barcode {
+                            text-align: center;
+                            font-family: 'Courier New', monospace;
+                            font-size: 8px;
+                            margin: 10px 0;
+                            letter-spacing: 1px;
+                        }
+                        .important-note {
+                            background: #f0f0f0;
+                            padding: 5px;
+                            margin: 10px 0;
+                            border: 1px solid #ccc;
+                            text-align: center;
+                            font-weight: bold;
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <div class="store-name">WASHPOINT BY FAUZAN DEMO</div>
+                        <div class="store-info">Jl. Laundry Bersih No. 123</div>
+                        <div class="store-info">Telp: (021) 1234-5678</div>
+                        <div class="store-info">NPWP: 12.345.678.9-012.000</div>
+                    </div>
+                    
+                    <hr class="divider">
+                    
+                    <div class="receipt-info">
+                        <div><span>No. Struk:</span><span>${receiptNumber}</span></div>
+                        <div><span>Kasir:</span><span>Admin</span></div>
+                        <div><span>Tanggal:</span><span>${today.toLocaleDateString('id-ID')}</span></div>
+                        <div><span>Waktu:</span><span>${today.toLocaleTimeString('id-ID')}</span></div>
+                    </div>
+                    
+                    <hr class="divider">
+                    
+                    <div class="receipt-info">
+                        <div><span>ID Pesanan:</span><span>${orderData.id || orderId}</span></div>
+                        <div><span>Pelanggan:</span><span>${orderData.customer || 'N/A'}</span></div>
+                        <div><span>Status:</span><span>${orderData.status || 'MENUNGGU'}</span></div>
+                    </div>
+                    
+                    <hr class="divider">
+                    
+                    <div class="service-section">
+                        <div class="service-line">
+                            <span>${orderData.service || 'N/A'}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 10px; margin: 2px 0;">
+                            <span>${orderData.weight || 'N/A'} kg</span>
+                            <span>${orderData.total || 'N/A'}</span>
+                        </div>
+                        
+                        <div class="total-line">
+                            <span>TOTAL TAGIHAN:</span>
+                            <span>${orderData.total || 'N/A'}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="important-note">
+                        ESTIMASI SELESAI:<br>
+                        ${estimatedDate.toLocaleDateString('id-ID')}
+                    </div>
+                    
+                    <div class="thank-you">
+                        TERIMA KASIH
+                    </div>
+                    
+                    <div class="footer">
+                        <div>Harap simpan struk ini</div>
+                        <div>sebagai bukti pengambilan</div>
+                        <div style="margin-top: 8px;">Barang hilang/rusak di luar</div>
+                        <div>tanggung jawab kami setelah</div>
+                        <div>7 hari tidak diambil</div>
+                        <div style="margin-top: 8px;">Komplain maksimal 1x24 jam</div>
+                        <div>setelah barang diambil</div>
+                    </div>
+                    
+                    <div class="barcode">
+                        ||||| |||| | ||| |||| |||||
+                        ${receiptNumber}
+                    </div>
+                </body>
+                </html>
+            `;
+            
+            const printWindow = window.open('', '_blank', 'width=500,height=600');
+            printWindow.document.write(printContent);
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const modals = ['addCustomerModal', 'addOrderModal', 'addServiceModal', 'orderDetailModal', 'paymentModal'];
+            modals.forEach(modalId => {
+                const modal = document.getElementById(modalId);
+                if (event.target === modal) {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }
+            });
+        }
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            showTab('dashboard');
+            updateDashboard(); // Initialize all dashboard data
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96ed64c775e4e783',t:'MTc1NTE0MjQzNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
